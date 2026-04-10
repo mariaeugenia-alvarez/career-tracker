@@ -1,0 +1,18 @@
+# Node
+node_modules/
+
+# Environment
+.env
+
+# Docker
+pgdata/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Build
+dist/
