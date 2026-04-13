@@ -5,6 +5,7 @@ import { cors } from "hono/cors";
 import { serve } from "@hono/node-server";
 import { checkDbConnection } from "./database.js";
 import { runMigrations } from "./migrate.js";
+import applications from "./applications.js";
 
 // Creamos la app Hono
 // En Python sería: app = FastAPI()
@@ -29,6 +30,11 @@ app.get("/api/v1/health", async (c) => {
     db: dbOk ? "connected" : "disconnected",
   });
 });
+
+// Montamos las rutas de applications bajo /api/v1/applications
+// .route() es como app.include_router() en FastAPI
+// Todas las rutas definidas en applications.ts quedan bajo este prefijo
+app.route("/api/v1/applications", applications);
 
 // Arrancamos el servidor
 // Primero ejecutamos las migraciones para asegurar que las tablas existen
